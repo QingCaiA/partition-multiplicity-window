@@ -1,34 +1,40 @@
-# 形式化核验范围
+# 中文形式化核验表
 
-**未达到全部通过的要求。** 本仓库保留原始论文、PDF 和首次发布的 Git 记录。前两页中“定理 1”“定理 2”的编号用于定位原稿，不代表整条论证已获 Lean 核验。原始论文没有单独的摘要，首页包含问题说明、两项定理和范围说明，也没有提出反例。
+**定理 1 和定理 2 已通过 Lean 4.19.0 的源码编译、内核重放和传递公理依赖审计。**
 
-[完整逐项对照表](VERIFICATION.md) · [复现与版本](formal/README.md) · [运行记录](formal/checks.txt)
+[完整运行日志](formal/checks.txt) · [全部主张清单](VERIFICATION.md) · [汇总定理](formal/Window/Verified.lean) · [复现说明](formal/README.md)
 
-## 两个主要问题
+## 核验基准
 
-| 研究问题 | 对应 Lean 命题 | 实际进度 |
+原稿见[首次发布的七页 PDF](paper/window.pdf)和 [LaTeX 源文件](paper/window.tex)。没有单独的摘要，第一页包含问题说明、两个定理和适用范围。此次逐项比较了首页、正文六节和中英文说明。原稿没有提出反例。
+
+最初形式化时确定的[分拆模型](formal/Window/Model.lean)与[主要命题定义](formal/Window/Targets.lean)沿用自[提交 634dbab](https://github.com/QingCaiA/partition-multiplicity-window/tree/634dbabc417067aa158ccb656548f63e32c73d33)。两份文件内容没有改变。均匀分布的样本空间是所有无序整数分拆。计算重数的幂和、排序序列和占用统计量时使用同一份分拆。
+
+## 核验结论
+
+| 位置 | 已检查的内容 | Lean 入口 |
 | --- | --- | --- |
-| 第 3 问，随机曲线的整体收敛 | [Targets.EntireLimit 和 SmoothLimit](formal/Window/Targets.lean) | 已证明从有限维收敛和局部二阶矩界到整函数收敛、再到所有阶导数收敛的推论。用于原分拆模型的前提仍未全部证明。 |
-| 第 5 问，最大重数及其与占用场的联合极限 | [Targets.RankedLimit、PointLimit 和 JointLimit](formal/Window/Targets.lean) | 已构造极限模型并核验排序和点测度的转换。[Fourier.ranked_and_vague](formal/Window/Lattice.lean) 无条件证明了任意有限实指数 p > 1 的排序序列收敛和对应点测度收敛。与两个高斯场的联合收敛和三者相互独立仍未证明。 |
+| 定理 1，式（1） | 随机整函数在紧开拓扑下依分布收敛。给出了具体布朗运动和随机积分的整函数版本。 | [TheoremOne](formal/Window/TheoremOne.lean)、[SchauderBrownian](formal/Window/SchauderBrownian.lean)、[IntegralVersion](formal/Window/IntegralVersion.lean) |
+| 定理 1 的导数推论 | 对任意固定实紧区间，全部自然数阶的导数联合收敛。极限过程的混合导数协方差对任意实参数及任意两阶成立。 | [Derivatives](formal/Window/Derivatives.lean)、[Covariance](formal/Window/Covariance.lean) |
+| 式（2） | 局部高斯估计对完整总和与截去前缀后的尾和同时成立。误差上界不依赖整数格点。 | [Lattice](formal/Window/Lattice.lean)、[Realization](formal/Window/Realization.lean) |
+| 式（3） | 从大圆盘上逐点的二阶矩界，得到小圆盘上随机上确界的二阶矩界。 | [Disk](formal/Window/Disk.lean) |
+| 式（4） | 对任意固定复圆盘，去重和与独立行近似的均方上确界误差为 $O(1/H)$。积分中保留了随机上确界。 | [Approx](formal/Window/Approx.lean)、[ErrorField](formal/Window/ErrorField.lean)、[TheoremOne](formal/Window/TheoremOne.lean) |
+| 式（5） | 任意连续测试函数对应的调和加权黎曼和及论文尺度下的极限。两个中间随机整函数也具有相同的弱极限。 | [Harmonic](formal/Window/Harmonic.lean)、[Kernel](formal/Window/Kernel.lean)、[AuxiliaryFields](formal/Window/AuxiliaryFields.lean) |
+| 式（6） | 任意 $1<p<\infty$ 的排序尾部期望界，覆盖有限截断和无限极限样本。还验证了有限最优匹配与 $p=1$ 的发散性。 | [Matching](formal/Window/Matching.lean)、[RankTail](formal/Window/RankTail.lean)、[ExponentialMoments](formal/Window/ExponentialMoments.lean)、[RankSeries](formal/Window/RankSeries.lean) |
+| 式（7） | 所有正阈值、$0\le s\le1$ 的生成函数，任意排名分布，以及最大、第二大重数的无穷表达式。 | [Extremes](formal/Window/Extremes.lean)、[OrderStatistics](formal/Window/OrderStatistics.lean)、[Assembly](formal/Window/Assembly.lean) |
+| 式（8） | 单个与成对重数的估计、对角与非对角协方差求和、核的对称性及半正定性、有限组占用统计量的高斯极限。 | [BinCovUniform](formal/Window/BinCovUniform.lean)、[BinCov](formal/Window/BinCov.lean)、[BinCovForm](formal/Window/BinCovForm.lean)、[JointOccupancy](formal/Window/JointOccupancy.lean) |
+| 定理 2 | 对每个固定实数 $p>1$ 及每个有限测试函数族，排序序列、整函数和占用统计向量联合收敛，三个极限相互独立。相应点测度和导数可同时保留。 | [Factorization](formal/Window/Factorization.lean)、[JointWeak](formal/Window/JointWeak.lean)、[Manuscript](formal/Window/Manuscript.lean)、[Verified](formal/Window/Verified.lean) |
 
-## 原稿公式对照
+## 怎样判断证明有没有留下前提
 
-| 公式 | 核验结论 | 主要文件 |
-| --- | --- | --- |
-| （1）整函数弱收敛 | 未通过。缺少极限整函数版本的构造、实轴有限维极限以及均匀分拆的局部二阶矩界。 | [Upgrade](formal/Window/Upgrade.lean) |
-| 定理 1 的混合导数协方差 | 已通过。对符合原稿定义的任意布朗积分整函数版本，所有实参数、所有自然数阶数都成立。证明包含可积性，未把所求协方差作为前提。 | [Covariance](formal/Window/Covariance.lean) |
-| （2）局部高斯估计 | 已通过。对完整总和与截去前 J 行的尾和，均得到对所有整数格点统一的误差界。相应的似然比估计和条件化后的定位误差也已验证。 | [Lattice](formal/Window/Lattice.lean)、[Transfer](formal/Window/Transfer.lean) |
-| （3）圆盘上的二阶矩界 | 已通过。对可测的随机整函数，只要较大闭圆盘上有统一的有限逐点二阶矩上界，即可控制小圆盘上的最大值。 | [Disk](formal/Window/Disk.lean) |
-| （4）独立行近似的均方误差 | 未通过。已写明实际截断、均值、圆盘上确界和量词。重数碰撞误差、幂函数及取整误差还缺完整证明。 | [Estimates](formal/Window/Estimates.lean) |
-| （5）调和加权黎曼和 | 已通过。允许任意在指定闭区间上连续的测试函数，也核验了论文中的参数替换。 | [Harmonic](formal/Window/Harmonic.lean)、[Kernel](formal/Window/Kernel.lean) |
-| （6）排序尾部期望界 | 已通过。覆盖任意有限实指数 p > 1、全部允许的前缀长度和截断长度，以及无限极限样本。采用直接排序差估计。 | [RankTail](formal/Window/RankTail.lean) |
-| （7）超阈值个数的概率生成函数 | 已通过。含全部合法参数、任意排名的分布函数、最大与第二大值两个无穷表达式。这里的概率空间是独立指数变量的乘积空间。 | [OrderStatistics](formal/Window/OrderStatistics.lean)、[Assembly](formal/Window/Assembly.lean) |
-| （8）占用场协方差极限 | 未通过。核函数及对任意有限组紧支集连续测试函数的目标已定义。协方差极限、鞅中心极限定理的应用及联合独立性仍缺证明。 | [Targets](formal/Window/Targets.lean)、[Estimates](formal/Window/Estimates.lean) |
+以式（2）为例，原先的 `Assembly.ranked_and_vague_of_lattice` 有一个显式前提 `h : LatticeEstimate`。当时即使这条推论通过检查，也不能宣称原题完成。现在 `Fourier.local_limit` 给出了这个前提的证明，`Fourier.ranked_and_vague` 直接得到均匀分拆的边缘收敛。最终 `Window.joint_real` 接受的只有指数、其范围条件和测试函数族。
 
-## 怎样读审计记录
+类似地，`Window.theorem_one` 同时给出整函数极限、光滑函数极限和导数协方差。它不要求调用者预先提供布朗运动、有限维收敛或紧性结论。完整联合分布由 `Window.theorem_two` 和 `Window.joint_observables` 核验。用于核查的 [Audit.lean](formal/Audit.lean) 还逐项检查了主要目标的类型。
 
-- `def ... : Prop` 定义一个命题。它本身不构成证明。
-- 此前 `Assembly.ranked_and_vague_of_lattice` 的前提已由 `Fourier.local_limit` 补齐。最终定理 `Fourier.ranked_and_vague` 只需要指数范围条件。
-- [SizeLower](formal/Window/SizeLower.lean) 把 Hardy–Ramanujan 渐近式显式写成一条备选推导的前提。它没有作为公理加入，也没有在这里证明或代替式（2）。
-- 内核重放涵盖本仓库逻辑声明。依赖库按固定版本导入。公理审计检查传递依赖，允许 Lean 标准的命题外延、经典选择和商类型相容性。检查日志中的声明数包括辅助引理和编译生成的定理。
-- 原始 `check.py` 的有限枚举和数值比较不参与 Lean 证明。
+## 证明路线与适用范围
+
+- 原稿借助幂级数说明布朗积分具有整函数版本。形式化证明先用二进制 Schauder 级数构造连续路径，再用分部积分构造整函数，最后验证随机阶梯和按均方收敛到它。
+- 原稿中去重和近似的若干误差项，在 Lean 中通过合并估计和鞅分解处理。对应的[一般删除不等式](formal/Window/EfronStein.lean)也另有证明。
+- 第六节的两类删除估计见 [ModeCut](formal/Window/ModeCut.lean) 和 [OccupancyCut](formal/Window/OccupancyCut.lean)。实际联合极限还用到了[带早期相位的鞅估计](formal/Window/Stability.lean)。
+- [SizeLower](formal/Window/SizeLower.lean) 保留了一条显式假设 Hardy–Ramanujan 渐近式的备选推导。主证明不依赖这一假设。该经典渐近式并非本仓库提出的研究结论。
+- 这里检查的是数学命题及其证明。证明助手不判断全球首创性，不替代外部同行评审，也不核验自然语言中的每一句解释。数值程序不参与 Lean 证明。

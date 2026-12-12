@@ -9,7 +9,7 @@ The input modules are compiled from source in a fresh directory by verify.py.
 -/
 open Lean Elab Command
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 32000000 in
 run_cmd do
   let env ← getEnv
   let mut roots : Array Name := #[]
@@ -44,3 +44,29 @@ run_cmd do
     let ax ← collectAxioms n
     IO.println s!"THEOREM {n} {ax.qsort Name.lt |>.toList}"
   IO.println s!"PASS: {names.size} named theorem declarations. All dependencies allowed."
+
+/- Exact acceptance gates. If any proof or target is removed or weakened,
+these closed terms will fail to elaborate against the pinned model. -/
+example : Window.Targets.EntireLimit := Window.entire_limit
+example : Window.Targets.SmoothLimit := Window.smooth_limit
+example : Window.Targets.DerivativeCovariance := Window.derivative_covariance
+example : Window.Targets.JointLimit := Window.joint_limit
+example : Window.Estimates.OccupancyLimit := Window.occupancy_limit
+example : Window.Assembly.LatticeEstimate := Window.Fourier.local_limit
+example : Window.Estimates.DiskApproximation := Window.disk_approximation
+example : Window.Estimates.BothLocalEstimates := Window.Realization.all_local_estimates
+example : Window.Upgrade.PartitionSecondMoments := Window.Observable.partition_second
+
+#check Window.verified_targets
+#check Window.theorem_one
+#check Window.theorem_two
+#check Window.joint_real
+#check Window.ranked_point_real
+#check Window.joint_observables
+#print axioms Window.verified_targets
+#print axioms Window.manuscript
+#print axioms Window.theorem_one
+#print axioms Window.theorem_two
+#print axioms Window.joint_real
+#print axioms Window.ranked_point_real
+#print axioms Window.joint_observables

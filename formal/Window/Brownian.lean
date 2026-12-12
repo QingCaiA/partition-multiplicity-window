@@ -237,7 +237,7 @@ section Approximation
 
 variable {W : Ω → C(ℝ,ℝ)} {G : Ω → Entire}
 
-private theorem brownSum_memLp (hG : IntegralVersion μ W G)
+theorem brownSum_memLp (hG : IntegralVersion μ W G)
     (hi : ∀ N : ℕ, 0 < N → ∀ x : ℝ,
       Integrable (fun ω => ((brownSum N (W ω) x).re)^2) μ) (N : ℕ) (x : ℝ) :
     MemLp (fun ω => (brownSum N (W ω) x).re) 2 μ := by
@@ -252,7 +252,7 @@ private theorem brownSum_memLp (hG : IntegralVersion μ W G)
   · simp [h,brownSum]
   · exact hi N h x
 
-private theorem brownSum_L2 (hG : IntegralVersion μ W G)
+theorem brownSum_L2 (hG : IntegralVersion μ W G)
     (hi : ∀ N : ℕ, 0 < N → ∀ x : ℝ,
       Integrable (fun ω => ((brownSum N (W ω) x).re)^2) μ) (x : ℝ) :
     Tendsto (fun N => (brownSum_memLp hG hi N x).toLp _) atTop

@@ -1,38 +1,20 @@
 # An entire Gaussian limit for distinct multiplicities in random partitions
 
-> **Partial Lean verification. The two main theorems remain incomplete.** The PDF records the original proposed arguments. This repository does not claim a verified resolution of either question.
->
-> [Claim ledger](VERIFICATION.md) · [Lean 4 sources and replay guide](formal/README.md) · [Actual kernel and axiom report](formal/checks.txt)
+[Paper (PDF)](paper/window.pdf) · [Lean statements](formal/Window/Targets.lean) · [Proofs](formal/Window/Manuscript.lean) · [Claim ledger](VERIFICATION.md) · [Kernel log](formal/checks.txt) · [中文说明](README.zh-CN.md)
 
-| Checked in Lean | Still required for the stated conclusions |
-| --- | --- |
-| All-order mixed covariance for an entire version of the Brownian integral, disk and tightness estimates, harmonic sums and derivative transfer | Construction of the limit version, convergence of the real sample laws and the local second-moment bounds for the uniform partitions |
-| Independent exponential model, exact conditional uniformity, prefix variance and likelihood identities, ranked tail estimates, order-statistic laws | The joint limit involving the Gaussian fields. The uniform local limit (2) and both rank and point-measure marginal laws are now checked. |
-| Formal statement of the joint target and checked projections from it | The Gaussian occupancy limit, three-way joint convergence and mutual independence |
+**Lean 4.19.0 verified · AI-generated with OpenAI Codex · 12 December 2026 · Unrefereed**
 
+Choose a partition uniformly among all unordered partitions of $n$. Record how many times each part size occurs and keep every positive count once. For instance, $4+4+3+3+1$ has counts $2,2,1$, giving the set $\mathcal M=\{1,2\}$. This small distinction changes the fluctuation scale of the weighted sum $D_a=\sum_{m\in\mathcal M}m^a$ near $a=1/2$.
 
-[Research note (PDF)](paper/window.pdf) · [LaTeX source](paper/window.tex) · [Reproduction code](check.py) · [中文说明](README.zh-CN.md)
+Both the analytic process limit and the joint law of the process, ranked multiplicities and occupancy tests have kernel-checked proofs. The [public entry points](formal/Window/Verified.lean) use the original model and target definitions. The [audit](formal/Audit.lean) checks the final proof terms against those propositions. The original definitions of both the sample model and the principal targets are unchanged from [the first formalization](https://github.com/QingCaiA/partition-multiplicity-window/tree/634dbabc417067aa158ccb656548f63e32c73d33/formal/Window).
 
-**Research manuscript · 12 December 2026 · AI-generated with OpenAI Codex · Unrefereed**
+## The two questions
 
-In a uniformly chosen partition of an integer, collect the different positive frequencies of its part sizes. How does their weighted sum fluctuate when the exponent varies continuously? How do the largest frequencies behave alongside those fluctuations?
+The starting point was Part III of a [ProveIt research report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex). It proved a limit at [finitely many parameters](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L2446-L2490) and identified the following questions as open within the report. No claim of worldwide priority is made.
 
-For example, in $4+4+3+3+1$ the frequencies are $2,2,1$. The set of distinct frequencies is $\{1,2\}$, so the weighted sum is $1+2^a$.
+### [Question 3](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4504-L4512) · The whole critical curve
 
-## Verified marginal laws
-
-[Equation (2) and the resulting convergence theorems](formal/Window/Lattice.lean) have passed kernel verification. For every finite real $p>1$ the ranked sequence under the uniform partition law converges in distribution in $\ell^p$, and the associated point measures converge in distribution for the vague topology. The proof includes both the full and truncated sums, uniformly over **all** integer lattice sites. These two marginal conclusions no longer depend on an assumed local limit theorem.
-
-## Original research questions
-
-The source is Part III of the [ProveIt research report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex). The report gives a [finite-dimensional Gaussian limit](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L2446-L2490) and [lists open questions within the report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4476-L4480). The manuscript proposes arguments for two of those questions.
-
-| Question | Scope of the original claims |
-| --- | --- |
-| [3. Functional convergence](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4504-L4512) | The entire random function converges in distribution uniformly on compact sets. This includes joint convergence of derivatives of all fixed orders on bounded real intervals. |
-| [5. Largest occupied values](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4529-L4537) | The ranked distinct multiplicities converge in distribution in $\ell^p$ for each $1<p<\infty$. Independence remains to be verified between this limit, the critical process and of the Gaussian occupancy statistics for any finite collection of continuous compactly supported tests. |
-
-Let $\mathcal M$ be the set of distinct positive multiplicities, $D_a=\sum_{m\in\mathcal M}m^a$, $t=\pi/\sqrt{6n}$ and $H=\log(1/t)$. The expectation below is under the uniform law on partitions of $n$. The proposed limit in the compact-open topology on entire functions is
+Put $t=\pi/\sqrt{6n}$ and $H=\log(1/t)$. In the compact-open topology on entire functions,
 
 $$
 \sqrt{\frac{t}{H}} \left(D_{1/2+z/H}-\mathbb E_n D_{1/2+z/H}\right)
@@ -40,9 +22,27 @@ $$
 \sqrt{1-\frac{\pi}{4}}\int_{1/2}^1 e^{zv}\,dB(v)
 $$
 
-where $B$ is a real standard Brownian motion. The manuscript further proposes that the decreasing list of $tm$ for $m\in\mathcal M$ converges to the decreasing rearrangement of $(E_j/j)_{j\ge1}$ for independent mean-one exponentials $E_j$. The ranking and vague marginal laws are checked. Independence in the joint limit is pending.
+where $B$ is a standard real Brownian motion. The law of the entire function controls the joint law of **all derivative orders** on every fixed compact real interval. The [proof of Theorem 1](formal/Window/TheoremOne.lean) supplies the Brownian motion, an entire integral version, and the actual finite population limit.
 
-The proof estimates the mean squared supremum of the error in an independent-row approximation on each complex disk. It then separates three groups of part sizes to prove independence in the limit. The Gaussian kernels, the finite-dimensional results and the maximum law have precedents documented in the paper. The note makes no claim of worldwide priority, and has had no external peer review. The status of the separate Lean verification is recorded above.
+### [Question 5](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4529-L4537) · Extreme multiplicities and independence
+
+For every fixed real $1<p<\infty$, rank the numbers $tm$ for $m\in\mathcal M$ in decreasing order and pad with zeros. The list converges in law in $\ell^p$ to the decreasing rearrangement of $(E_j/j)_{j\ge1}$, where the $E_j$ are independent mean-one exponentials. The corresponding point measures converge in the vague topology on $(0,\infty)$.
+
+The analytic process, the ranked sequence and the centered occupancy statistics converge **jointly**, with three mutually independent limiting components. The occupancy statement covers every finite family of continuous, compactly supported real tests on $(0,\infty)$. The tests within one family generally have nonzero covariance, given by equation (8).
+
+All three finite observables use the **same** uniform partition. [Asymptotic factorization](formal/Window/Factorization.lean) is proved for that sample before [the product limit](formal/Window/JointWeak.lean) is identified. [Theorem 2 and the joint observable corollary](formal/Window/Manuscript.lean) include the joint convergence of the ranks, point measure, analytic function, smooth trace and occupancy vector.
+
+## Recheck the proofs
+
+Use Elan, Git and Python 3.10 or later. Run these commands from the repository root.
+
+```sh
+cd formal
+lake exe cache get
+lake env python -I -B verify.py
+```
+
+The [verification guide](formal/README.md) describes dependency pins, clean compilation, a second replay in a fresh kernel environment and the transitive axiom audit. The proof sources do not import the numerical program. The verification establishes the stated Lean propositions. Human peer review and bibliographic priority are separate questions.
 
 ## Reproduce the finite numerical checks
 
@@ -56,7 +56,7 @@ python -I -B check.py
 - At three parameter values, the field and its first derivative give six variables. The 21 covariance entries for each of 25 sizes give 525 comparisons. The largest absolute difference was about $2.27\times 10^{-13}$ with CPython 3.12.14.
 - The program checks integral bounds on the independent-row covariance sums for $H=4,8,12,16,20$. The printed errors compare two approximations to the limiting kernel. They do not give finite-size bounds for uniform partitions.
 
-The checks test the calculations. The seven-page manuscript contains the proposed mathematical arguments.
+These are finite computational checks. The [Lean development](formal/Window) contains the proofs. The original [seven-page note](paper/window.pdf) and [LaTeX source](paper/window.tex) are preserved for comparison.
 
 To rebuild the PDF, run the following with [Tectonic](https://tectonic-typesetting.github.io/). A first build may download standard TeX packages.
 

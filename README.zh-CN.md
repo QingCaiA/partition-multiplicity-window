@@ -1,36 +1,20 @@
 # 随机整数分拆中不同重数的高斯极限
 
-> **两项主定理均未通过端到端形式化验证。** 原论文保留了候选论证。目前不宣称解决了原报告的第 3 问或第 5 问。
->
-> [中文公式核验表](VERIFICATION.zh-CN.md) · [完整主张清单](VERIFICATION.md) · [Lean 4 证明源码](formal/Window) · [复现方法](formal/README.md) · [内核与公理审计记录](formal/checks.txt)
+[英文论文](paper/window.pdf) · [中文核验表](VERIFICATION.zh-CN.md) · [全部主张清单](VERIFICATION.md) · [Lean 证明入口](formal/Window/Verified.lean) · [检查记录](formal/checks.txt)
 
-| 范围 | 已由 Lean 核验 | 仍待证明 |
-| --- | --- | --- |
-| 第 3 问 | 给定论文规定的布朗积分整函数版本，任意阶混合导数的协方差公式成立。整函数弱收敛可推出各阶导数联合收敛。 | 极限整函数版本的构造、均匀分拆在实轴上的有限维收敛、局部二阶矩界等。 |
-| 第 5 问 | 指数变量的乘积概率空间、条件化后的均匀分拆、排序尾界、最大及第二大值分布，式（2）的局部极限定理，以及均匀分拆排序序列和点测度各自的无条件收敛。 | 原稿中三者的联合收敛、占用统计量的高斯极限和相互独立性仍未证明。 |
+**定理 1 和定理 2 均已通过 Lean 4.19.0 内核验证。** 论文和证明由 OpenAI Codex 生成，尚未经外部同行评审。这里的核验范围是 Lean 中明确陈述的数学结论，无法据此确认研究优先权。
 
-[查看式（2）和无条件边缘收敛的 Lean 证明](formal/Window/Lattice.lean)。误差界适用于所有整数格点，同时覆盖完整总和与截去前缀的尾和。
+## 从 15 的一个分拆说起
 
-**复现形式化检查**　在安装了 Lean 工具链管理器和 Python 3.10 或更新版本的环境中，进入 `formal` 目录，先运行 `lake exe cache get`，再运行 `lake env python -I -B verify.py`。记录中包含自动生成的辅助声明，声明数量不代表已解决的研究问题数量。
+把 15 写成 $4+4+3+3+1$。其中 4 和 3 各出现两次，1 出现一次。我们把某个数字出现的次数叫作它的重数。在这个例子里，重数依次是 $2,2,1$。相同的重数只保留一次，得到集合 $\mathcal M=\{1,2\}$。
 
+给定实参数 $a$，把集合里的每个重数取 $a$ 次方再相加，就得到 $D_a=1+2^a$。从整数 $n$ 的所有无序分拆中等概率抽取一个分拆，让 $a$ 连续变化，便得到一条随机曲线。我们研究 $a$ 在 $1/2$ 附近变化时，这条曲线怎样波动。
 
-[英文论文 PDF](paper/window.pdf) · [LaTeX 源码](paper/window.tex) · [验证程序](check.py) · [English](README.md)
+## 第 3 问，能否从若干点推到整条曲线？
 
-2026 年 12 月 12 日。本研究手稿由 OpenAI Codex 生成，尚未经外部同行评审。形式化验证范围见上表。
+[原报告](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L2446-L2490)给出了有限多个参数点的联合极限，并在[第 3 问](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4504-L4512)中询问整条曲线的收敛性。难点在于，仅知道采样点的取值，仍可能漏掉采样点之间的剧烈波动。
 
-## 一个例子
-
-把 15 写成 $4+4+3+3+1$。其中 4 出现了两次，3 也出现了两次，1 出现了一次。每个数字出现的次数叫作重数。把重复的次数只记一次，就得到集合 $\mathcal M=\{1,2\}$。
-
-对集合中的每个重数取 $a$ 次方再相加，得到 $D_a=1+2^a$。如果在整数 $n$ 的所有无序分拆中等概率抽取一个分拆，那么 $D_a$ 随 $a$ 变化，形成一条随机曲线。研究的关键区域在 $a=1/2$ 附近。
-
-## 原稿提出的待验证结论
-
-[原研究报告第三部分](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L2446-L2490)给出了有限多个参数点的联合极限。报告在[后续研究问题](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4476-L4537)中明确留下了两个问题。
-
-**第 3 问关注整条曲线。** 只知道几个采样点的极限，还无法排除曲线在采样点之间出现剧烈波动。原稿定理 1 提出，经过中心化与缩放，整条曲线在任意固定的有界闭区间上依分布收敛到同一个高斯过程。斜率、二阶导数和任意固定阶导数也联合收敛。更强的表述允许参数取复数，并在每个紧集上使用一致收敛的拓扑。
-
-令 $t=\pi/\sqrt{6n}$、$H=\log(1/t)$。对每个分拆使用 $D_a=\sum_{m\in\mathcal M}m^a$，以 $\mathbb E_n$ 表示均匀分拆下的期望。极限公式为
+设 $t=\pi/\sqrt{6n}$，$H=\log(1/t)$，$\mathbb E_n$ 表示均匀分拆下的期望。经过中心化和缩放后，
 
 $$
 \sqrt{\frac{t}{H}}\left(D_{1/2+z/H}-\mathbb E_n D_{1/2+z/H}\right)
@@ -38,20 +22,31 @@ $$
 \sqrt{1-\frac{\pi}{4}}\int_{1/2}^{1}e^{zv}\,dB(v),
 $$
 
-其中 $B$ 是标准布朗运动。证明的关键是把重复重数造成的误差控制在整个复圆盘上，具体见论文第 3 页公式（4）。
+其中 $B$ 是标准实布朗运动。箭头表示依分布收敛。允许 $z$ 取复数时，收敛发生在以紧集上一致收敛为拓扑的整函数空间中。在任意固定的实紧区间上，函数本身、斜率以及所有更高阶导数也联合收敛。证明见[定理 1](formal/Window/TheoremOne.lean)。
 
-**第 5 问关注最大的几个重数以及它们与曲线的关系。** 将不同的正重数乘以 $t$ 后从大到小排列，末尾补零。定理 2 提出了整个序列的极限。取相互独立、均值为 1 的指数随机变量 $E_1,E_2,\ldots$，把 $E_1,E_2/2,E_3/3,\ldots$ 从大到小排列，就是极限序列。对任意固定的 $1<p<\infty$，收敛在 $\ell^p$ 空间中成立。相应的点测度在正半轴上也依分布模糊收敛。
+## 第 5 问，最大的重数和曲线的波动有什么关系？
 
-原稿还提出，在极限中，上述序列、临界区间的高斯过程以及统计哪些重数出现过的高斯场相互独立。对最后这个高斯场，结论适用于任意有限组支集紧含于正半轴的连续测试函数。论文第 5 页还给出了第二大重数的极限分布公式。
+[第 5 问](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4529-L4537)关注最大的几个重数和整个点集的极限。把集合中的值乘以 $t$，从大到小排列，在末尾补零。对每个固定的有限实数 $p>1$，这个序列在 $\ell^p$ 空间中依分布收敛。极限序列可以按下列方式生成。
 
-## 怎样复现有限数值核验
+1. 取相互独立的均值为 1 的指数随机变量 $E_1,E_2,\ldots$。
+2. 依次计算 $E_1,E_2/2,E_3/3,\ldots$。
+3. 将这些数从大到小排列。
 
-在仓库根目录使用 Python 3.10 或更新版本运行以下命令，只用标准库。
+相应的随机点测度在正半轴上按模糊拓扑依分布收敛。这里的“模糊拓扑”通过对每个紧支集连续函数求积分来观察点集。
+
+[定理 2](formal/Window/Manuscript.lean)进一步证明，**极限中的随机曲线、排序序列和占用统计量向量三者相互独立。** 占用统计量记录哪些重数出现过，结论允许任意固定的有限组紧支集连续实测试函数。向量内部各个统计量通常存在相关性，其协方差见式（8）。
+
+三类统计量在每个有限的 $n$ 都来自同一份随机分拆。这一点写进了[联合收敛的定义](formal/Window/Targets.lean)。先证明它们的[联合特征函数在极限中分解](formal/Window/Factorization.lean)，再识别出乘积概率分布。
+
+## 如何复核
+
+在仓库根目录使用安装了 Elan、Git 和 Python 3.10 或更高版本的环境运行
 
 ```sh
-python -I -B check.py
+cd formal
+lean --version
+lake exe cache get
+lake env python -I -B verify.py
 ```
 
-程序用直接枚举和生成函数两种方法，交叉核对 $n=4$ 至 $28$ 的全部 18,453 个分拆。核验项目包括单个重数出现的次数、成对出现的次数、最大重数的分布，以及 525 项曲线和一阶导数的协方差。另有五组计算检验独立随机变量近似中的积分界。有限计算用于排查定义和实现错误，论文中的极限论证仍需形式化验证。
-
-报告中已有的高斯协方差公式，以及早期文献中最大重数的分布，均在手稿中列明出处。这里的“开放”指原报告明确列为未解决的问题。检索范围有限，无法据此确认全球首创。
+[核验表](VERIFICATION.zh-CN.md)列出了各个公式的证明位置。[检查记录](formal/checks.txt)包含源码摘要、依赖版本、内核重放结果及公理依赖。仓库根目录的 `check.py` 用于有限枚举和数值比较，不参与形式化证明。

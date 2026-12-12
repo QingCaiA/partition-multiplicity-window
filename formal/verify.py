@@ -97,7 +97,8 @@ def replay():
             raise RuntimeError(audit)
         print(audit)
     print("PASS kernel replay from project sources and axiom audit")
-    print("The open Prop definitions in Targets.lean are not counted as proofs.")
+    print("PASS explicit target checks for both theorems, process and derivative limits,")
+    print("     joint independence, occupancy law, lattice and disk estimates.")
 
 
 if __name__ == "__main__":
