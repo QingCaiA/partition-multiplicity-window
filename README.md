@@ -1,6 +1,15 @@
 # An entire Gaussian limit for distinct multiplicities in random partitions
 
-> **Formal verification incomplete. Neither main theorem is certified.** The manuscript records proposed arguments. The [claim ledger](VERIFICATION.md) distinguishes checked statements from outstanding work. No resolution of Questions 3 or 5 is claimed under the formal verification standard.
+> **Partial Lean verification. Both main theorems remain open in this repository.** The PDF records the original proposed arguments. This repository does not claim a verified resolution of either question.
+>
+> [Claim ledger](VERIFICATION.md) · [Lean 4 sources and replay guide](formal/README.md) · [Actual kernel and axiom report](formal/checks.txt)
+
+| Checked in Lean | Still required for the stated conclusions |
+| --- | --- |
+| All-order mixed covariance for an entire version of the Brownian integral, disk and tightness estimates, harmonic sums and derivative transfer | Construction of the limit version, convergence of the real sample laws and the local second-moment bounds for the uniform partitions |
+| Independent exponential model, exact conditional uniformity, prefix variance and likelihood identities, ranked tail estimates, order-statistic laws | The uniform lattice estimate (2) for the full and remaining sums. The proof of marginal rank and point convergence is conditional on that estimate. |
+| Formal statement of the joint target and checked projections from it | The Gaussian occupancy limit, three-way joint convergence and mutual independence |
+
 
 [Research note (PDF)](paper/window.pdf) · [LaTeX source](paper/window.tex) · [Reproduction code](check.py) · [中文说明](README.zh-CN.md)
 
@@ -19,7 +28,7 @@ The source is Part III of the [ProveIt research report](https://github.com/Vladi
 | [3. Functional convergence](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4504-L4512) | The entire random function converges in distribution uniformly on compact sets. This includes joint convergence of derivatives of all fixed orders on bounded real intervals. |
 | [5. Largest occupied values](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4529-L4537) | The ranked distinct multiplicities converge in distribution in $\ell^p$ for each $1<p<\infty$. The limit is independent of the critical process and of the Gaussian occupancy statistics for any finite collection of continuous compactly supported tests. |
 
-Let $\mathcal M$ be the set of distinct positive multiplicities, $D_a=\sum_{m\in\mathcal M}m^a$, $t=\pi/\sqrt{6n}$ and $H=\log(1/t)$. The expectation below is under the uniform law on partitions of $n$. In the compact-open topology on entire functions,
+Let $\mathcal M$ be the set of distinct positive multiplicities, $D_a=\sum_{m\in\mathcal M}m^a$, $t=\pi/\sqrt{6n}$ and $H=\log(1/t)$. The expectation below is under the uniform law on partitions of $n$. The proposed limit in the compact-open topology on entire functions is
 
 $$
 \sqrt{\frac{t}{H}} \left(D_{1/2+z/H}-\mathbb E_n D_{1/2+z/H}\right)
@@ -27,11 +36,11 @@ $$
 \sqrt{1-\frac{\pi}{4}}\int_{1/2}^1 e^{zv}\,dB(v)
 $$
 
-where $B$ is a real standard Brownian motion. The decreasing list of $tm$ for $m\in\mathcal M$ converges to the decreasing rearrangement of $(E_j/j)_{j\ge1}$ for independent mean-one exponentials $E_j$. The associated point measures converge in law for the vague topology on $(0,\infty)$.
+where $B$ is a real standard Brownian motion. The manuscript further proposes that the decreasing list of $tm$ for $m\in\mathcal M$ converges to the decreasing rearrangement of $(E_j/j)_{j\ge1}$ for independent mean-one exponentials $E_j$. The corresponding vague convergence on $(0,\infty)$ is also pending.
 
-The proof estimates the mean squared supremum of the error in an independent-row approximation on each complex disk. It then separates three groups of part sizes to prove independence in the limit. The Gaussian kernels, the finite-dimensional results and the maximum law have precedents documented in the paper. The note makes no claim of worldwide priority, and has had no external peer review or proof-assistant verification.
+The proof estimates the mean squared supremum of the error in an independent-row approximation on each complex disk. It then separates three groups of part sizes to prove independence in the limit. The Gaussian kernels, the finite-dimensional results and the maximum law have precedents documented in the paper. The note makes no claim of worldwide priority, and has had no external peer review. The status of the separate Lean verification is recorded above.
 
-## Reproduce the checks
+## Reproduce the finite numerical checks
 
 Run the following from the repository root with standard Python 3.10 or later. No packages, network access or random seeds are required.
 

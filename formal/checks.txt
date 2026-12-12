@@ -1,0 +1,438 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+PIN Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+PIN LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+PIN Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+PIN aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+PIN batteries f5d04a9c4973d401c8c92500711518f7c656f034
+PIN importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+PIN mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+PIN plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+PIN proofwidgets c4919189477c3221e6a204008998b0d724f49904
+SHA256 (UTF-8, LF)
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea lean-toolchain
+9938b2368ddfdf71d9745200d870506cbd571ca49edaf048f29783aa11b0b67f lake-manifest.json
+8fcc708814b313f49dba65983db5881ff25f0eb7a711e804ef637ccae0364152 lakefile.toml
+30dc2d2d68625b06e30dbd6710d5b994cf33e36b4bd83e582d419b2390545b4c verify.py
+cd15a0fa926c53b0590360d916182e487a00b674e3bf9b34f90b230518c8bf5c Replay.lean
+45191d31acf89f4623ff2a084d9d3cf56e02252e28b4dd72b60a68820a1aeee7 Window/Assembly.lean
+f6bebfa6ad2d4e626f2a3b8d3dbe1b0a16c55c50362ca0bdc4fd425e965db111 Window/BinTransfer.lean
+e4a2f891408d7d40a4c41d1a294de684932098063488d5f78836846ad5ad8b92 Window/Brownian.lean
+2c734213060a0461556e49b3b682bb00ceec7d2fd7e10e47bd0e5c928faf882a Window/BrownianSteps.lean
+feb75ef38af2477fcc7131a31e4cd66607e7273b52313a7e1a64650daab6c0c2 Window/Conditioning.lean
+71b65f8daadf19b8ebff4cfd8a8cfd30a84335263f1e91ea7f7417f680899f4a Window/Covariance.lean
+c7d34e14fc2af2bb7240722831a9de2b20f36626a2e1c6b8b3799a60108651bf Window/Cylinders.lean
+4901b1dce789cc4408870917ebc2c0972fc154f393e911f36f2b8e73a4aed203 Window/Derivatives.lean
+5e227105aba6351b741211929742a6ad092b428a6bc53a874bc0397e7e4b67da Window/Disk.lean
+1b8af36a111b1a057570c74cb366fdfb24c1a430e8de431f43fc9c5dd27604a3 Window/Estimates.lean
+3f7489453401f5eb4bd03176441f6c17da98177e66a36f7cbd1ec71386f85e13 Window/ExponentialMoments.lean
+06a95364d5d9f45c1a3883ffbb960cc2114b1df0ca7ed82b2e0a1f0ee6e9e6cd Window/Extremes.lean
+76cd8ade453dfcf71619d5db113e9c1ceddd4eace7ec13f24877c56efff168c9 Window/Gaussian.lean
+3edb8e2c0f65c26b7c5dd3e8afb026fe5962a1e8b081e98ee12790e90fccd826 Window/GeometricMean.lean
+f6bccd82c89400944b28e217be9732b0c6203d485e823e0fb75fae692bd5a5ac Window/Harmonic.lean
+f6a42a7bfc35d1d116f414a3b7c0e76e78304f0deddfbadb071bcc3d865b6357 Window/Kernel.lean
+5469703a59eb4a5dc2eb9fd0b08ceaf1957f8452ddecee3f0f884acc77231671 Window/Likelihood.lean
+5bc8c9b435539cc141cfffccc8322758c3b8992bd097e076d2fae537b134a557 Window/Local.lean
+aa99a79a688da7b06d14a4fcfb52dc571eb7840c12ad591910719c3ccaa048e6 Window/LocalData.lean
+61f9afca38969d3b26def8a8c0e5fffe5523e9dc199790725460b057e03eeebe Window/Localization.lean
+2b7e9bdbafded5ec99100164aa9636a737e73aaabd62b929688fe83e551b5bf5 Window/Model.lean
+585edbe92543c45ccae1831d07613737894cc2a0a6a7e0cbe99b252c6f1b72ea Window/Montel.lean
+52987737147c4205562840d6462b4fce652ceac00359416bbd0bfe226c7e1a97 Window/OrderStatistics.lean
+70ad3a6e07b784874df9527d7b49d14a2459b787e346d693b89367ad0e0f5ff8 Window/PrefixIdentity.lean
+6da618b15b8f46f2adb13113d80cc71e762bc07a18a5674cae3b849d75dfbdac Window/PrefixVariance.lean
+5e2f6429ece691434dd926b9d302fcc3e8eb68441ca438267b2be89d94dd3f68 Window/RankTail.lean
+5b8dba153600cc7e5c5f1888e8ef17beb05915c0bcb67dc5d9255ffc637969c6 Window/RankTransfer.lean
+d1cec596e553a60b414b1f07c6d35553c06f437966543ffa922cbfafdbbbf35a Window/RankWeak.lean
+2e77aafdc37923b42006f939e7f66208dbcf1ef5f27b4ee7ebae4b34406ad013 Window/Reduction.lean
+e23be7bb15945ef23fd2ee2d8a7aae1d98ceb3a49b7d01234cd9b709910e760b Window/SizeLower.lean
+00ea3d298e79e47acb5330457295add93dc7ca4e02d7bdb3a782dc9449b36c71 Window/Split.lean
+a81536ee2d5829dde890ee8398e89111e72d2e6f1d35abb4de0a82669b544c80 Window/Targets.lean
+e9eb5c3b849e7cf9228a9c08afb9a8bcb3307d081a6354edc02f949f72ff9b80 Window/UnitModel.lean
+e7fbf874ee413b108ba881cf523e2c2558228e8ab596bdf71cecaa1cb955104f Window/Upgrade.lean
+31c1dbdd4bb5fb217f22c4c9932cebccdd6ae06a13c87a90b0a44f6cbfe3efb8 Window/Vague.lean
+b1e325fd56a7cbfe9a832b2241c50fdd1762686a4f57bb743d152b6067f1506a Window.lean
+6b150ee2aecfbcb0b8093b44a93322cf9246064950a5f843c11370153a3a4fa2 Audit.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Derivatives.olean Window/Derivatives.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Extremes.olean Window/Extremes.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Harmonic.olean Window/Harmonic.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Model.olean Window/Model.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Vague.olean Window/Vague.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Disk.olean Window/Disk.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/ExponentialMoments.olean Window/ExponentialMoments.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Kernel.olean Window/Kernel.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Targets.olean Window/Targets.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Brownian.olean Window/Brownian.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/BrownianSteps.olean Window/BrownianSteps.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Conditioning.olean Window/Conditioning.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Gaussian.olean Window/Gaussian.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Montel.olean Window/Montel.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/RankTail.olean Window/RankTail.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/RankTransfer.olean Window/RankTransfer.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Covariance.olean Window/Covariance.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Cylinders.olean Window/Cylinders.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Localization.olean Window/Localization.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/OrderStatistics.olean Window/OrderStatistics.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Likelihood.olean Window/Likelihood.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/RankWeak.olean Window/RankWeak.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/SizeLower.olean Window/SizeLower.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Upgrade.olean Window/Upgrade.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/BinTransfer.olean Window/BinTransfer.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/LocalData.olean Window/LocalData.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/UnitModel.olean Window/UnitModel.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Local.olean Window/Local.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/PrefixIdentity.olean Window/PrefixIdentity.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Split.olean Window/Split.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Estimates.olean Window/Estimates.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/PrefixVariance.olean Window/PrefixVariance.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/GeometricMean.olean Window/GeometricMean.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Reduction.olean Window/Reduction.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window/Assembly.olean Window/Assembly.lean
+PASS lean -j2 -DwarningAsError=true -o <fresh>/Window.olean Window.lean
+RUN lean -j2 -DwarningAsError=true --run Replay.lean Window Window.Assembly Window.BinTransfer Window.Brownian Window.BrownianSteps Window.Conditioning Window.Covariance Window.Cylinders Window.Derivatives Window.Disk Window.Estimates Window.ExponentialMoments Window.Extremes Window.Gaussian Window.GeometricMean Window.Harmonic Window.Kernel Window.Likelihood Window.Local Window.LocalData Window.Localization Window.Model Window.Montel Window.OrderStatistics Window.PrefixIdentity Window.PrefixVariance Window.RankTail Window.RankTransfer Window.RankWeak Window.Reduction Window.SizeLower Window.Split Window.Targets Window.UnitModel Window.Upgrade Window.Vague
+PASS Lean.Environment.replay: 36 modules, 797 distinct logical declarations (577 theorem declarations including internal helpers).
+RUN lean -j2 -DwarningAsError=true Audit.lean
+LOGICAL DECLARATIONS 798
+TRANSITIVE AXIOMS [propext, Classical.choice, Quot.sound]
+THEOREM Window.derivative_covariance [propext, Classical.choice, Quot.sound]
+THEOREM Window.Assembly.bin_comparison_of_lattice [propext, Classical.choice, Quot.sound]
+THEOREM Window.Assembly.generating_product [propext, Classical.choice, Quot.sound]
+THEOREM Window.Assembly.maximum [propext, Classical.choice, Quot.sound]
+THEOREM Window.Assembly.ranked_and_vague_of_lattice [propext, Classical.choice, Quot.sound]
+THEOREM Window.Assembly.samples_law [propext, Classical.choice, Quot.sound]
+THEOREM Window.Assembly.second_largest [propext, Classical.choice, Quot.sound]
+THEOREM Window.Assembly.small_shift [propext, Classical.choice, Quot.sound]
+THEOREM Window.Assembly.weight_integrable [propext, Classical.choice, Quot.sound]
+THEOREM Window.BinTransfer.bin_comparison [propext, Classical.choice, Quot.sound]
+THEOREM Window.BinTransfer.prefix_identity [propext, Classical.choice, Quot.sound]
+THEOREM Window.BinTransfer.prefix_meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.BinTransfer.uniform_integral [propext, Classical.choice, Quot.sound]
+THEOREM Window.Brownian.covariance_of_brownSum [propext, Classical.choice, Quot.sound]
+THEOREM Window.Brownian.derivativeCovariance_of_covariance [propext, Classical.choice, Quot.sound]
+THEOREM Window.Brownian.derivatives_from_base [propext, Classical.choice, Quot.sound]
+THEOREM Window.Brownian.realTrace_memLp [propext, Classical.choice, Quot.sound]
+THEOREM Window.BrownianSteps.covariance_sum [propext, Classical.choice, Quot.sound]
+THEOREM Window.BrownianSteps.integrable_product [propext, Classical.choice, Quot.sound]
+THEOREM Window.BrownianSteps.integrable_sq [propext, Classical.choice, Quot.sound]
+THEOREM Window.BrownianSteps.tendsto_covariance [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.atom_disjoint [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.atom_mass [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.closed_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.conditional_uniform [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.finite_rows [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.normalizer_prod [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.row_independent [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.row_mass [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.row_measurable [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.sizeEvent_iff [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.size_identity [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.size_mass [propext, Classical.choice, Quot.sound]
+THEOREM Window.Cylinders.approximate [propext, Classical.choice, Quot.sound]
+THEOREM Window.Cylinders.determined [propext, Classical.choice, Quot.sound]
+THEOREM Window.Cylinders.weak_of_second_moments_of_samples [propext, Classical.choice, Quot.sound]
+THEOREM Window.Cylinders.weak_of_tight_of_samples [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.continuous_complexDerivative [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.continuous_traceMap [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.convergence_interval_tests [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.entire_iteratedDeriv [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.instBorelSpaceEntire [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.instBorelSpaceSmoothTrace [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.iteratedDeriv_realTrace [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.smooth_realTrace [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.tendsto_interval_iff [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.tendsto_iteratedDeriv [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.traceMap_apply [propext, Classical.choice, Quot.sound]
+THEOREM Window.Derivatives.weak_convergence_traceLaw [propext, Classical.choice, Quot.sound]
+THEOREM Window.Disk.circle_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.Disk.continuous_diskNorm [propext, Classical.choice, Quot.sound]
+THEOREM Window.Disk.diskNorm_eq_max [propext, Classical.choice, Quot.sound]
+THEOREM Window.Disk.disk_second_moment [propext, Classical.choice, Quot.sound]
+THEOREM Window.Disk.instCompactSpaceElemComplexClosedBallOfNat_window [propext, Classical.choice, Quot.sound]
+THEOREM Window.Disk.random_disk_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.Estimates.compare_of_local [propext, Classical.choice, Quot.sound]
+THEOREM Window.Estimates.occupancy_of_joint [propext, Classical.choice, Quot.sound]
+THEOREM Window.Estimates.ranks_of_local [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.diverges_ae [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.expected_p_sum [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.expected_p_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.expected_p_tail_vanishes [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.finite_above [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.laplace_partial [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.laplace_row [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.lp_ae [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.maximum_cdf [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.multipliable_pgf [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.no_ties [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.not_l1_ae [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.of_exponentials [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.pgf [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.pgf_coefficients [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.positive_ae [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.q_le [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.q_lt_one [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.q_pos [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.rank_cdf [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.row_integral [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.row_law [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.row_moment [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.second_cdf [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.summable_odds [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.summable_q [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.summable_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.Gaussian.brownian_cov [propext, Classical.choice, Quot.sound]
+THEOREM Window.Gaussian.brownian_product [propext, Classical.choice, Quot.sound]
+THEOREM Window.Gaussian.brownian_second [propext, Classical.choice, Quot.sound]
+THEOREM Window.Gaussian.normal_second [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.distance_zero [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.exp_comparison [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.expectation [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.expectation_bounds [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.kernel_loss_le_one [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.kernel_nonneg [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.loss_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.mean_bounds [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.swap [propext, Classical.choice, Quot.sound]
+THEOREM Window.Harmonic.logSum_error [propext, Classical.choice, Quot.sound]
+THEOREM Window.Harmonic.tendsto_logSum [propext, Classical.choice, Quot.sound]
+THEOREM Window.Kernel.covariance_formula [propext, Classical.choice, Quot.sound]
+THEOREM Window.Kernel.cutoff_H [propext, Classical.choice, Quot.sound]
+THEOREM Window.Kernel.derivative_covariance_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.Kernel.mixed_deriv [propext, Classical.choice, Quot.sound]
+THEOREM Window.Kernel.mode_derivative [propext, Classical.choice, Quot.sound]
+THEOREM Window.Kernel.moment_hasDerivAt [propext, Classical.choice, Quot.sound]
+THEOREM Window.Kernel.partition_logSum [propext, Classical.choice, Quot.sound]
+THEOREM Window.Kernel.tendsto_H [propext, Classical.choice, Quot.sound]
+THEOREM Window.Likelihood.change_of_mean [propext, Classical.choice, Quot.sound]
+THEOREM Window.Likelihood.profile_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.Likelihood.ratio_L2 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.event_zero [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.height_pos [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.likelihood_convergence [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.mass_lower [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.numerator_meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.peak [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.weight_split [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.beyond_prefix_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.exp_over_sq [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.hasSum_q [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.intensity [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.intensity_le [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.localization_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.localization_explicit [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.localization_given_size [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.localization_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.localization_of_exponentials [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.localization_power [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.mass_diff [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.mass_le [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.mass_lower [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.mass_nonneg [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.missing_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.prefix_intensity_ge [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.prefix_intensity_le [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.row_tail_le [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.rows_of_exponentials [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.H_pos [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.differentiable_power [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.entire_X [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.example15_occupied [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.example15_power [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.mem_occupied [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.occupied_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.occupied_pos [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.parts_bound [propext, Quot.sound]
+THEOREM Window.Model.ranked_mem [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.ranked_zero [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.real_on_axis [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.sum_U_zero [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.sum_X_zero [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.t_lt_one [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.t_pos [propext, Classical.choice, Quot.sound]
+THEOREM Window.Montel.closed_entire [propext, Classical.choice, Quot.sound]
+THEOREM Window.Montel.compact_closure_family [propext, Classical.choice, Quot.sound]
+THEOREM Window.Montel.family_equicontinuous [propext, Classical.choice, Quot.sound]
+THEOREM Window.Montel.tight_of_second_moments [propext, Classical.choice, Quot.sound]
+THEOREM Window.OrderStatistics.cdf [propext, Classical.choice, Quot.sound]
+THEOREM Window.OrderStatistics.largest [propext, Classical.choice, Quot.sound]
+THEOREM Window.OrderStatistics.rank_event [propext, Classical.choice, Quot.sound]
+THEOREM Window.OrderStatistics.second [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.front_L2 [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.front_variance_le [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.normalized_cutoff [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.normalized_variance [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.shifted_integrable_sq [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.shifted_second_moment [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.smallShift [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.smallShift_of_mean [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.term_L2 [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.term_mean [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.term_variance_le [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.aemeasurable_sorted [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.cost_eq_norm [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.expected_limit_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.expected_limit_tail_vanishes [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.expected_rounded_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.expected_rounded_tail_vanishes [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.limit_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.pow_gap [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.rank_gap [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.rank_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.rounded_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.sorted_sum [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.takeRows_noTies [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.J_grows [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.good_rows [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.instBorelSpaceSubtypePreLpNatRealMemAddSubgroupSeq [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.matching_selection [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.mesh_zero [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.partition_eq_rows [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.points_of_coupling [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.ranked_of_coupling [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.sample_convergence [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.sampling_integral [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.sampling_meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.sorted_perm [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.subsequence_ae [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.weak_raw [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.bins_eq_meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.geometric_test_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.instBorelSpaceSubtypePreLpNatRealMemAddSubgroupSeq [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.match_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.pick_rank [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.pick_valid [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.points_of_bin_comparison [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.ranked_of_bin_comparison [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.realization [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.repr_convergence [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.repr_meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.repr_strong [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.valid_meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.weak_of_bin_comparison [propext, Classical.choice, Quot.sound]
+THEOREM Window.Reduction.compare [propext, Classical.choice, Quot.sound]
+THEOREM Window.Reduction.ranks [propext, Classical.choice, Quot.sound]
+THEOREM Window.SizeLower.conditional_localization_of_HR [propext, Classical.choice, Quot.sound]
+THEOREM Window.SizeLower.log_product_bound [propext, Classical.choice, Quot.sound]
+THEOREM Window.SizeLower.normalizer_lower [propext, Classical.choice, Quot.sound]
+THEOREM Window.SizeLower.saddle_exponent [propext, Classical.choice, Quot.sound]
+THEOREM Window.SizeLower.scale_identity [propext, Classical.choice, Quot.sound]
+THEOREM Window.SizeLower.scale_tends_to_zero [propext, Classical.choice, Quot.sound]
+THEOREM Window.SizeLower.size_lower_of_HR [propext, Classical.choice, Quot.sound]
+THEOREM Window.Targets.points_of_ranked [propext, Classical.choice, Quot.sound]
+THEOREM Window.Targets.smooth_of_entire [propext, Classical.choice, Quot.sound]
+THEOREM Window.UnitModel.independent [propext, Classical.choice, Quot.sound]
+THEOREM Window.UnitModel.instIsProbabilityMeasureForallNatRealμ [propext, Classical.choice, Quot.sound]
+THEOREM Window.UnitModel.instIsProbabilityMeasureRealExpMeasureOfNat_window [propext, Classical.choice, Quot.sound]
+THEOREM Window.UnitModel.marginal [propext, Classical.choice, Quot.sound]
+THEOREM Window.UnitModel.tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.UnitModel.unit_rows [propext, Classical.choice, Quot.sound]
+THEOREM Window.Upgrade.entire_of_realSamples [propext, Classical.choice, Quot.sound]
+THEOREM Window.Upgrade.integrable_partitionLaw [propext, Classical.choice, Quot.sound]
+THEOREM Window.Upgrade.partitionLaw_integral [propext, Classical.choice, Quot.sound]
+THEOREM Window.Upgrade.partition_tight [propext, Classical.choice, Quot.sound]
+THEOREM Window.Upgrade.partition_weak [propext, Classical.choice, Quot.sound]
+THEOREM Window.Upgrade.smooth_of_realSamples [propext, Classical.choice, Quot.sound]
+THEOREM Window.Upgrade.tight_singleton [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.atom_integral [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.continuous_extendZero [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.continuous_points [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.continuous_responses_points [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.coupled_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.coupled_points_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.coupled_ranked_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.distinctRow_bounds [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.distinctRow_exact [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.distinctRow_noTies [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.distinctRow_nonzero [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.dominated_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.finite_high [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.finite_upper [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.instBorelSpaceVagueMeasure [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.locally_finite_sum [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.lt_sorted_iff [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.points_ranked [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.rank_inj [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.rank_lt [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.ranked_limit [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.responses_points [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.rounded_bounds [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.selectedIndex_spec [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.small_tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.sorted_antitone [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.sorted_at_rank [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.sorted_le [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.sorted_nonneg [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.tendsto_distinctRow [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.tendsto_laws [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.tendsto_rounded [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.vanish_near_zero [propext, Classical.choice, Quot.sound]
+THEOREM Window.BinTransfer.size.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.BrownianSteps.width.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Conditioning.sizeEvent.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.ScaledExponentials.indep [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.ScaledExponentials.meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.ScaledExponentials.tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.above.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.exactly.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Extremes.q.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.GeometricMean.summand.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Harmonic.logSum.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.distance.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.event.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.frontSum.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.rows.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.scale.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.shifted.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Local.weight.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.GeometricRows.indep [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.GeometricRows.meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.GeometricRows.pos [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.GeometricRows.prob [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.mass.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Localization.values.eq_1 []
+THEOREM Window.Model.D.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.H.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.U.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.X.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.eps.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.exponent.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.meanD.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.occupied.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.ranked.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Model.t.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.PrefixVariance.term.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.sample.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTail.takeRows.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.Coupling.agreement [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.Coupling.fibers [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.Coupling.indep [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.Coupling.meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.Coupling.tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.Coupling.uniform [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.J.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankTransfer.raw.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.UnitRows.indep [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.UnitRows.meas [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.UnitRows.scaled [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.UnitRows.tail [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.bins.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.pick.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.representative.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.RankWeak.valid.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Targets.Joint.entire [propext, Classical.choice, Quot.sound]
+THEOREM Window.Targets.Joint.ranked [propext, Classical.choice, Quot.sound]
+THEOREM Window.Targets.Weak.map [propext, Classical.choice, Quot.sound]
+THEOREM Window.Targets.brownSum.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Targets.mesh.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.UnitModel.E.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.UnitModel.μ.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.VagueMeasure.finite [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.atom.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.distinctRow.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.rank.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.rounded.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.sorted.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.upper.eq_1 [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.VagueMeasure.mk.inj [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.VagueMeasure.mk.injEq [propext, Classical.choice, Quot.sound]
+THEOREM Window.Vague.VagueMeasure.mk.sizeOf_spec [propext, Classical.choice, Quot.sound]
+PASS: 341 named theorem declarations. All dependencies allowed.
+PASS kernel replay from project sources and axiom audit
+The open Prop definitions in Targets.lean are not counted as proofs.
