@@ -94,7 +94,7 @@ theorem uniform_integral (h : UnitRows μ E) {n : ℕ} (hn : 0 < n)
   rw [setIntegral_congr_fun (hm q) hconst, setIntegral_const, smul_eq_mul,
     mul_comm, mul_div_assoc, hprob, mul_one_div]
 
-private theorem diff_bound {ν : Measure Ω} [IsFiniteMeasure ν]
+theorem diff_bound {ν : Measure Ω} [IsFiniteMeasure ν]
     {n : ℕ} {f : Set ℕ → ℝ} {C : ℝ} (hf : ∀ S, ‖f S‖ ≤ C)
     (h₁ : Measurable fun ω => f (bins E n ω))
     (h₂ : Measurable fun ω => f (prefixBins E n ω)) :
@@ -121,7 +121,7 @@ private theorem diff_bound {ν : Measure Ω} [IsFiniteMeasure ν]
     exact mul_le_mul_of_nonneg_right (measureReal_mono hsub)
       (mul_nonneg (by norm_num) ((norm_nonneg _).trans (hf ∅)))
 
-private theorem local_small (h : UnitRows μ E) (a : ℕ) :
+theorem local_small (h : UnitRows μ E) (a : ℕ) :
     Tendsto (fun n => μ.real {ω | bins E n ω ≠ prefixBins E n ω} / Model.t n ^ a)
       atTop (𝓝 0) := by
   have ht : Tendsto Model.t atTop (𝓝[>] 0) :=

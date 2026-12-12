@@ -31,7 +31,7 @@ theorem small_shift (hE : RankWeak.UnitRows μ E) : SmallShift μ E :=
   PrefixVariance.smallShift_of_mean hE (GeometricMean.distance_zero hE)
     ((eventually_gt_atTop 0).mono (fun _ hn => weight_integrable hE hn))
 
-/-- Equation (2) on a specific product probability space, still unproved. -/
+/-- Equation (2) on a specific product probability space, proved in Window.Fourier.local_limit. -/
 def LatticeEstimate : Prop := LocalLimit UnitModel.μ UnitModel.E
 
 theorem bin_comparison_of_lattice (h : LatticeEstimate) :

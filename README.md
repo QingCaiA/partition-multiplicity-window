@@ -1,13 +1,13 @@
 # An entire Gaussian limit for distinct multiplicities in random partitions
 
-> **Partial Lean verification. Both main theorems remain open in this repository.** The PDF records the original proposed arguments. This repository does not claim a verified resolution of either question.
+> **Partial Lean verification. The two main theorems remain incomplete.** The PDF records the original proposed arguments. This repository does not claim a verified resolution of either question.
 >
 > [Claim ledger](VERIFICATION.md) · [Lean 4 sources and replay guide](formal/README.md) · [Actual kernel and axiom report](formal/checks.txt)
 
 | Checked in Lean | Still required for the stated conclusions |
 | --- | --- |
 | All-order mixed covariance for an entire version of the Brownian integral, disk and tightness estimates, harmonic sums and derivative transfer | Construction of the limit version, convergence of the real sample laws and the local second-moment bounds for the uniform partitions |
-| Independent exponential model, exact conditional uniformity, prefix variance and likelihood identities, ranked tail estimates, order-statistic laws | The uniform lattice estimate (2) for the full and remaining sums. The proof of marginal rank and point convergence is conditional on that estimate. |
+| Independent exponential model, exact conditional uniformity, prefix variance and likelihood identities, ranked tail estimates, order-statistic laws | The joint limit involving the Gaussian fields. The uniform local limit (2) and both rank and point-measure marginal laws are now checked. |
 | Formal statement of the joint target and checked projections from it | The Gaussian occupancy limit, three-way joint convergence and mutual independence |
 
 
@@ -19,14 +19,18 @@ In a uniformly chosen partition of an integer, collect the different positive fr
 
 For example, in $4+4+3+3+1$ the frequencies are $2,2,1$. The set of distinct frequencies is $\{1,2\}$, so the weighted sum is $1+2^a$.
 
-## Problem and result
+## Verified marginal laws
+
+[Equation (2) and the resulting convergence theorems](formal/Window/Lattice.lean) have passed kernel verification. For every finite real $p>1$ the ranked sequence under the uniform partition law converges in distribution in $\ell^p$, and the associated point measures converge in distribution for the vague topology. The proof includes both the full and truncated sums, uniformly over **all** integer lattice sites. These two marginal conclusions no longer depend on an assumed local limit theorem.
+
+## Original research questions
 
 The source is Part III of the [ProveIt research report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex). The report gives a [finite-dimensional Gaussian limit](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L2446-L2490) and [lists open questions within the report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4476-L4480). The manuscript proposes arguments for two of those questions.
 
-| Question | Proposed result, pending verification |
+| Question | Scope of the original claims |
 | --- | --- |
 | [3. Functional convergence](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4504-L4512) | The entire random function converges in distribution uniformly on compact sets. This includes joint convergence of derivatives of all fixed orders on bounded real intervals. |
-| [5. Largest occupied values](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4529-L4537) | The ranked distinct multiplicities converge in distribution in $\ell^p$ for each $1<p<\infty$. The limit is independent of the critical process and of the Gaussian occupancy statistics for any finite collection of continuous compactly supported tests. |
+| [5. Largest occupied values](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4529-L4537) | The ranked distinct multiplicities converge in distribution in $\ell^p$ for each $1<p<\infty$. Independence remains to be verified between this limit, the critical process and of the Gaussian occupancy statistics for any finite collection of continuous compactly supported tests. |
 
 Let $\mathcal M$ be the set of distinct positive multiplicities, $D_a=\sum_{m\in\mathcal M}m^a$, $t=\pi/\sqrt{6n}$ and $H=\log(1/t)$. The expectation below is under the uniform law on partitions of $n$. The proposed limit in the compact-open topology on entire functions is
 
@@ -36,7 +40,7 @@ $$
 \sqrt{1-\frac{\pi}{4}}\int_{1/2}^1 e^{zv}\,dB(v)
 $$
 
-where $B$ is a real standard Brownian motion. The manuscript further proposes that the decreasing list of $tm$ for $m\in\mathcal M$ converges to the decreasing rearrangement of $(E_j/j)_{j\ge1}$ for independent mean-one exponentials $E_j$. The corresponding vague convergence on $(0,\infty)$ is also pending.
+where $B$ is a real standard Brownian motion. The manuscript further proposes that the decreasing list of $tm$ for $m\in\mathcal M$ converges to the decreasing rearrangement of $(E_j/j)_{j\ge1}$ for independent mean-one exponentials $E_j$. The ranking and vague marginal laws are checked. Independence in the joint limit is pending.
 
 The proof estimates the mean squared supremum of the error in an independent-row approximation on each complex disk. It then separates three groups of part sizes to prove independence in the limit. The Gaussian kernels, the finite-dimensional results and the maximum law have precedents documented in the paper. The note makes no claim of worldwide priority, and has had no external peer review. The status of the separate Lean verification is recorded above.
 

@@ -2,7 +2,7 @@ import Window.RankWeak
 import Window.SizeLower
 import Window.Likelihood
 
-/-! Integer-indexed masses for (2). For rows numbered from zero, frontSum length
+/-! Integer-indexed masses for (2). For rows numbered from zero, prefix length
 J leaves exactly the indices in [J,∞). The event is stated via eventual partial
 sums to avoid a convention for the sum of a divergent series. -/
 noncomputable section

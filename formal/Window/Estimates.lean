@@ -4,7 +4,7 @@ import Window.BinTransfer
 import Window.Upgrade
 
 /-!
-Formal specifications of the outstanding analytic estimates. These are
+Formal specifications of analytic estimates and the occupancy field. These are
 definitions of propositions, with no inhabitant postulated. The projection and
 transfer theorems below display the hypotheses that would still have to be
 discharged. The law of a partition here is exactly the finite uniform mean.
@@ -17,7 +17,7 @@ open Window.Targets Window.Model
 variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 variable {E : ℕ → Ω → ℝ}
 
-/-- The two remaining probabilistic inputs for the ranking argument. -/
+/-- Two probabilistic inputs for the ranking argument. -/
 def BothLocalEstimates : Prop :=
   ∀ (S : Type) [MeasurableSpace S] (ν : Measure S) [IsProbabilityMeasure ν]
     (e : ℕ → S → ℝ), RankWeak.UnitRows ν e →

@@ -29,7 +29,7 @@ def shifted (μ : Measure Ω) (E : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :=
   distance μ E n (RankTransfer.J n) (n - (frontSum E n ω : ℤ))
 
 /-- (2) for the full sum and the sum after the prescribed cutoff, at every
-integer, with a single uniform error going to zero. An open target. -/
+integer, with a single uniform error going to zero. Proved in Window.Lattice for the explicit product measure. -/
 def LocalLimit (μ : Measure Ω) (E : ℕ → Ω → ℝ) : Prop :=
   ∃ err : ℕ → ℝ, Tendsto err atTop (𝓝 0) ∧
     ∀ᶠ n in atTop, ∀ start : ℕ, start = 0 ∨ start = RankTransfer.J n →
