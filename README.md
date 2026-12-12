@@ -1,5 +1,7 @@
 # An entire Gaussian limit for distinct multiplicities in random partitions
 
+> **Formal verification incomplete. Neither main theorem is certified.** The manuscript records proposed arguments. The [claim ledger](VERIFICATION.md) distinguishes checked statements from outstanding work. No resolution of Questions 3 or 5 is claimed under the formal verification standard.
+
 [Research note (PDF)](paper/window.pdf) · [LaTeX source](paper/window.tex) · [Reproduction code](check.py) · [中文说明](README.zh-CN.md)
 
 **Research manuscript · 12 December 2026 · AI-generated with OpenAI Codex · Unrefereed**
@@ -10,9 +12,9 @@ For example, in $4+4+3+3+1$ the frequencies are $2,2,1$. The set of distinct fre
 
 ## Problem and result
 
-The source is Part III of the [ProveIt research report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex). The report gives a [finite-dimensional Gaussian limit](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L2446-L2490) and [lists open questions within the report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4476-L4480). We give direct proofs addressing two of those questions.
+The source is Part III of the [ProveIt research report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex). The report gives a [finite-dimensional Gaussian limit](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L2446-L2490) and [lists open questions within the report](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4476-L4480). The manuscript proposes arguments for two of those questions.
 
-| Question | Result in this note |
+| Question | Proposed result, pending verification |
 | --- | --- |
 | [3. Functional convergence](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4504-L4512) | The entire random function converges in distribution uniformly on compact sets. This includes joint convergence of derivatives of all fixed orders on bounded real intervals. |
 | [5. Largest occupied values](https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex#L4529-L4537) | The ranked distinct multiplicities converge in distribution in $\ell^p$ for each $1<p<\infty$. The limit is independent of the critical process and of the Gaussian occupancy statistics for any finite collection of continuous compactly supported tests. |
@@ -41,7 +43,7 @@ python -I -B check.py
 - At three parameter values, the field and its first derivative give six variables. The 21 covariance entries for each of 25 sizes give 525 comparisons. The largest absolute difference was about $2.27\times 10^{-13}$ with CPython 3.12.14.
 - The program checks integral bounds on the independent-row covariance sums for $H=4,8,12,16,20$. The printed errors compare two approximations to the limiting kernel. They do not give finite-size bounds for uniform partitions.
 
-The checks test the calculations. The limit theorems are proved analytically in the seven-page note.
+The checks test the calculations. The seven-page manuscript contains the proposed mathematical arguments.
 
 To rebuild the PDF, run the following with [Tectonic](https://tectonic-typesetting.github.io/). A first build may download standard TeX packages.
 
