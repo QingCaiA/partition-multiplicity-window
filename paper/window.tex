@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F49}
+\definecolor{teal}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdftitle={An entire Gaussian limit for distinct multiplicities in random partitions},
+ pdfauthor={OpenAI Codex (AI-generated research note)}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}RANDOM PARTITIONS\quad / \quad DISTINCT MULTIPLICITIES}
+\fancyhead[R]{\small\sffamily\color{teal}RESEARCH NOTE}
+\fancyfoot[L]{\small\sffamily\color{ink}12 December 2026 \quad / \quad Unrefereed}
+\fancyfoot[R]{\small\sffamily\color{ink}QingCaiA \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.105}
+\raggedbottom
+\newcommand{\sect}[1]{\par\vspace{5pt}\noindent{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\law}{\ \Longrightarrow\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sourceurl}{https://github.com/VladimirReshetnikov/ProveIt/blob/4163d271d0d7f44df80e3e89b5fca28ea66f0b59/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a373271-distinct-multiplicity-values/article.tex}
+\begin{document}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+An entire Gaussian limit for distinct\\[2pt] multiplicities in random partitions\par}
+\vspace{4pt}
+{\small\sffamily\color{teal}FUNCTIONAL CONVERGENCE \quad / \quad EXTREME VALUES \quad / \quad JOINT LIMITS}
+\vspace{8pt}
+
+For a uniform partition of $n$, let $M_j$ count parts of size $j$. Retain each positive value
+of $M_j$ just once, forming the set $\mathcal M$. For example, the partition
+$4+4+3+3+1$ has $\mathcal M=\{1,2\}$, so $D_a=\sum_{m\in\mathcal M}m^a=1+2^a$.
+Write $\Pp_n$ for the uniform law and $\E_n$ for its expectation. Throughout, $n\to\infty$ and
+\[
+ t=\frac{\pi}{\sqrt{6n}},\qquad H=\log(1/t),\qquad
+ \eps=\sqrt t,\qquad c_*=1-\frac\pi4.
+\]
+Take $n\ge2$ so $H>0$. For $z\in\C$ use real logarithms to define the powers and set
+\[
+ X_n(z)=\sqrt{t/H}\,\big(D_{1/2+z/H}-\E_nD_{1/2+z/H}\big).
+\]
+The ProveIt report [1, Part III] obtained Gaussian limits at finitely many real
+parameters. Its \href{\sourceurl\#L4504-L4512}{Question 3} asks whether the whole
+curve converges. Its \href{\sourceurl\#L4529-L4537}{Question 5} asks how the largest
+multiplicities fit together with the Gaussian occupancy field.
+
+\lead{Theorem 1}
+In the space $\calH(\C)$ of entire functions with uniform convergence on compact sets,
+\[
+ X_n\law G,\qquad G(z)=\sqrt{c_*}\int_{1/2}^{1}e^{zv}\,dB(v),
+ \tag{1}
+\]
+where $B$ is real standard Brownian motion. Consequently, on every fixed real compact
+interval there is weak convergence in $C^\infty$, including joint convergence of all
+fixed orders of derivatives. In particular, for real $x,y$ and integers $r,s\ge0$,
+\[
+ \E[G^{(r)}(x)G^{(s)}(y)]=c_*\int_{1/2}^1 v^{r+s}e^{(x+y)v}\,dv .
+\]
+
+\lead{Theorem 2}
+Let $Y_n$ be the decreasing list of $tm$ for $m\in\mathcal M$, padded with zeros.
+For each $1<p<\infty$, jointly with (1), $Y_n$ converges in distribution in $\ell^p$ to
+the decreasing rearrangement $Y$ of $(E_j/j)_{j\ge1}$, for independent mean-one
+exponentials $E_j$. The associated point measures converge in law for the vague topology on $(0,\infty)$. For any finite list of real continuous compactly supported tests
+on $(0,\infty)$ include
+\[
+ U_n(f)=\sqrt\eps\sum_{m\ge1}f(\eps m)
+ \big(\ind_{\{m\in\mathcal M\}}-\Pp_n(m\in\mathcal M)\big).
+\]
+These test statistics converge jointly to the corresponding evaluations of a centered Gaussian field $U$ with covariance (8) below.
+The three limits $G,Y,U$ are mutually independent.
+
+\lead{Scope}
+We give a direct proof, including the finite-dimensional inputs. The kernels and the
+separation of scales originate in [1]. The individual maximum has a classical law [3].
+The contribution here is convergence as functions and ranked sequences, and their joint
+law with the occupancy tests. This AI-generated note has not undergone peer review.
+\newpage
+\sect{1 \quad Conditioning on the partition size}
+Under $\Q$ take independent mean-one exponential variables $E_j$ and set
+$M_j=\lfloor E_j/(tj)\rfloor$. Thus $p_{jm}=\Q(M_j=m)=(1-e^{-tj})e^{-tjm}$
+for $m\ge0$. Only finitely many rows are positive almost surely.
+The probability of a partition is proportional to $e^{-tN}$ for $N=\sum_j jM_j$.
+Conditioning on $N=n$ gives the uniform law [2]. Write $\E$ for expectation under $\Q$.
+
+Set $K=\lfloor1/\eps\rfloor$, $J=\lceil H^3/\eps\rceil$ and
+$\mathcal M_J=\{M_j:1\le j\le J,\,M_j>0\}$. Two facts allow us to work
+entirely with these first $J$ rows.
+
+\lead{Local probability estimate}
+For $S=N$ or $S=\sum_{j>J}jM_j$ and $V=\pi^2/3$, uniformly over integral $a$,
+\[
+ t^{-3/2}\Q(S=a)=
+ (2\pi V)^{-1/2}\exp\{-t^3(a-\E S)^2/(2V)\}+o(1).
+ \tag{2}
+\]
+Indeed, $\E N=n+O(t^{-1})$ and $t^3\Var N\to V$ by Riemann sums for
+$x/(e^x-1)$ and $(x/(2\sinh(x/2)))^2$, respectively. These functions decrease
+from one, and integration of their exponential series gives $\pi^2/6$ and $\pi^2/3$.
+The first $J$ rows have variance at most $J/t^2=o(t^{-3})$.
+For either sum, the logarithm of the centered characteristic function at $\theta$
+is $-\theta^2\Var S/2+O(|\theta|^3t^{-4})$. Expand the geometric logarithms in
+$e^{-tj}$, using $\sum_{j,k\ge1}j^3k^2e^{-tjk}=O(t^{-4})$ from
+$\sum_j j^3e^{-sj}=O(s^{-4})$. This gives the Gaussian limit at $\theta=t^{3/2}u$.
+
+The modulus for $|\theta|\le\pi$ is bounded, using just $I=[1/t,2/t]\cap\mathbb Z$, by
+\[
+ \exp\{-c\textstyle\sum_{j\in I}\sin^2(j\theta/2)\}
+ \le \exp\{-c'\min(\theta^2/t^3,1/t)\}.
+\]
+Indeed $J=o(1/t)$, so both sums contain $I$. For $q=e^{-tj}$ the squared
+modulus of a geometric factor is
+$(1+4q\sin^2(j\theta/2)/(1-q)^2)^{-1}$, and $q$ stays away from zero and one on $I$. For $|\theta|\le t$ use the linear lower bound for
+sine. For $t\le|\theta|\le10t$ the sum times $t$ is uniformly approximated by
+$\int_1^2\sin^2(x|\theta|/(2t))\,dx$, bounded below by a positive constant.
+For $10t\le|\theta|\le\pi$ use $|\sum_{j\in I}e^{ij\theta}|\le\pi/|\theta|$.
+Fourier inversion now gives (2) by $L^1$ convergence after rescaling, uniformly
+because the remaining phase has modulus one.
+
+\lead{Transfer}
+Write $A=\sum_{j\le J}jM_j$ and $q(a)=\Q(N-A=a)$. The likelihood ratio on the
+first $J$ exponentials is $L=q(n-A)/\Q(N=n)$ by independence.
+By (2) it is bounded and tends to one in probability, since
+$t^{3/2}(A-\E A)\to0$ in $L^2$. Thus $\E|L-1|^2\to0$.
+
+\lead{Localization}
+Let $b=\lfloor1/(\eps H)\rfloor$. For each $1\le m\le b$, rows
+$1/(2tb)\le j\le1/(tb)$ contribute at least $c/(tb^2)\ge cH^2$ to $\sum_{j\le J}p_{jm}$.
+Indeed $p_{jm}\ge c'tj$ there and the interval lies below $J$. Independence and
+a union bound give probability at most $be^{-cH^2}$ that any such $m$ is missing.
+The probability of any value $>b$ beyond $J$ is at most
+$e^{-t(J+1)(b+1)}/(1-e^{-t(b+1)})$. Here $t(J+1)(b+1)\ge H^2$. Both bounds decay faster than any power
+of $t$ and retain this property after division by $\Q(N=n)$. Thus replacing
+$\mathcal M$ by $\mathcal M_J$ also preserves centered, polynomially bounded
+statistics under the uniform law up to negligible errors.
+\newpage
+\sect{2 \quad A uniform approximation by independent rows}
+For an entire function $F$ put $\norm F_R=\sup_{|z|\le R}|F(z)|$. The submean
+inequality on unit disks and Fubini give, for any random entire function,
+\[
+ \E\norm F_R^2\le (R+1)^2\sup_{|z|\le R+1}\E|F(z)|^2. \tag{3}
+\]
+This step converts bounds uniform in the parameter into bounds on the random
+supremum. All constants below may depend on the fixed disk.
+
+Put $w_z(m)=m^{1/2+z/H}$ for $1\le m\le n$ and zero otherwise.
+On $|z|\le R$ we have $|w_z(m)|^2\le C_R m$, since $\log n=2H+O(1)$.
+Write $[F]=F-\E F$ and
+\[
+ F_n(z)=\sqrt{t/H}\left[\sum_{m\in\mathcal M_J} w_z(m)\right],
+ \qquad
+ P_n(z)=\frac1{\sqrt H}\sum_{j\le K}
+ \frac{e^{z(1-\log j/H)}}{\sqrt j}\left(\sqrt{E_j}-\frac{\sqrt\pi}{2}\right).
+\]
+We claim that under $\Q$,
+\[
+ \E\norm{F_n-P_n}_R^2=O_R(H^{-1}). \tag{4}
+\]
+
+\lead{Distinct values versus a sum with repetitions}
+Subtract $\sum_{j\le K} w_z(M_j)$ from the uncentered distinct sum and call
+the difference $D$. For independent coordinates, variance is at most the
+sum of expected squared changes on deleting one coordinate. Indeed, the
+Efron--Stein inequality bounds variance by the sum of expected conditional
+variances given all other coordinates, and deletion supplies a candidate
+conditional center. This applies to complex variables as well.
+
+Put $\lambda_m=\sum_{j\ge1}p_{jm}$ and $\lambda_{m,K}=\sum_{j\le K}p_{jm}$.
+Then
+\[
+ \lambda_m=\frac1{e^{tm}-1}-\frac1{e^{t(m+1)}-1}
+ \le\frac1{tm(m+1)},\qquad \lambda_{m,K}\le t\sum_{j\le K}j=O(1).
+\]
+The first bound integrates $(2\sinh(x/2))^{-2}\le x^{-2}$.
+Deleting $j\le K$ changes $D$ only if its positive value occurs elsewhere. Given $M_j=m$, the
+probability of a second hit is at most $\min(1,\lambda_m)$ by independence.
+Thus the early rows contribute at most
+\[
+ C_R\sum_{m\ge1}m\lambda_{m,K}\min(1,\lambda_m)
+ \le C'_R\left(\sum_{m\le K}m+t^{-2}\sum_{m>K}m^{-3}\right)=O_R(t^{-1}).
+\]
+For $K<j\le J$ deletion matters only for a unique value. For $m\le K$,
+summing its probability of being unique in a late row over those rows gives
+at most one, for a total cost $O_R(K^2)$. For $m>K$ even ignoring uniqueness
+the cost is bounded by
+\[
+ C_R\sum_{m>K}m\sum_{j>K}tj e^{-tjm}
+ \le C'_R\sum_{m>K}\frac{e^{-tKm/2}}{tm}=O_R(t^{-1}).
+\]
+Here $\sum_{j\ge1}j e^{-sj}\le s^{-2}$ and $tK^2\to1$.
+The last sum after extracting $1/t$ is bounded by an integral of $e^{-u}/u$
+starting at $tK^2/2$. We obtain $\E|[D]|^2=O_R(t^{-1})$, so the normalized
+squared error is $O_R(H^{-1})$.
+
+\newpage
+\sect{3 \quad From geometric rows to a Gaussian function}
+\lead{Removing the floors}
+For $a=1/2+z/H$ and $|z|\le R$, eventually $1/4\le\Re a\le3/4$.
+On $x\ge0$ put $0^a=0$. Integrating $a x^{a-1}$ over an interval of length
+at most one shows $|x^a-\lfloor x\rfloor^a|\le C_R$.
+Replacing $w_z(M_j)$ by $M_j^a$ first costs a negligible amount in squared
+mean after normalization. Indeed for $j\le K$ the omitted event implies
+$E_j\ge tjn\ge tn$, and
+$|M_j^a|^2\le 1+(E_j/t)^2$, whose integral over this exponential tail is
+smaller than every power of $t$. Independence now bounds the normalized
+centered floor error by $O_R(tK/H)$ in squared mean.
+
+Since $\sqrt t\,(E_j/(tj))^a=j^{-1/2} e^{z(1-\log j/H)}E_j^a$ and
+\[
+ \sup_{|z|\le R}\E|E_j^a-\sqrt{E_j}|^2=O_R(H^{-2}),
+\]
+replacing $E_j^a$ by $\sqrt{E_j}$ costs $O_R(H^{-3}\sum_{j\le K}j^{-1})$ in
+squared mean after centering. The displayed estimate follows by integrating
+the exponent derivative, bounded by
+$|\log x|(x^{1/4}+x^{3/4})$ in absolute value. Combine these bounds with
+Section 2 and apply (3) on a slightly larger disk to prove (4).
+
+\lead{Convergence of the analytic sum}
+For continuous $h$ on $[1/2,1]$,
+\[
+ \frac1H\sum_{j\le K}\frac1j h(1-\log j/H)\longrightarrow
+ \int_{1/2}^1 h(v)\,dv. \tag{5}
+\]
+The increments $\log(1+1/j)$ differ from $1/j$ by a summable error, and
+$\log K/H\to1/2$. For any real linear combination of real and imaginary parts
+of finitely many evaluations of $P_n$, the coefficients of the centered
+independent terms have maximum $O(H^{-1/2})$ and bounded sum of squares.
+Their variance limit follows from (5) and $\Var(\sqrt{E_j})=c_*$. The sum of
+fourth moments of the weighted terms tends to zero. The triangular array
+central limit theorem, or the variance bound for a degenerate combination,
+gives the finite-dimensional laws in (1).
+
+The limit has an entire version. Expand $e^{zv}$ in powers of $z$ inside
+the stochastic integral. The integrals of $v^r$ have second moments at most
+one, so the expected sum of absolute term bounds on a disk is at most
+$\sqrt{c_*}e^R$. The series represents the integral by the It\^o isometry.
+Also $\sup_n\E\norm{P_n}_R^2<\infty$ by (3) and (5). Choosing bounds on the
+integer disks with summable failure probabilities gives tightness by Montel's
+theorem. Evaluations on a countable dense set determine the law, proving
+$P_n\law G$ and hence $F_n\law G$.
+
+\lead{Return to uniform partitions}
+The bounded second moments and $\E|L-1|^2=o(1)$ imply
+$\norm{\E[(L-1)F_n]}_R=o(1)$ by Cauchy--Schwarz. Thus the conditional
+centering differs negligibly. The total variation error on the first $J$
+rows tends to zero, and Section 1 removes the cutoff. This proves (1).
+Cauchy's formula makes restriction with all derivatives continuous, proving
+the last assertion of Theorem 1.
+
+\newpage
+\sect{4 \quad The largest distinct multiplicities}
+The same first $J$ rows also contain the largest values. Under $\Q$ let
+$Y_{n,J}$ rank the distinct positive numbers $tM_j$, $j\le J$, in decreasing
+order and pad with zeros. Let $Y^{(d)}$ rank $(E_j/j)_{1\le j\le d}$ in
+the same way. Almost surely the full sequence has no ties and belongs to
+$\ell^p$ for each fixed $p>1$, because
+\[
+ \E\sum_{j\ge1}(E_j/j)^p=\Gamma(p+1)\sum_{j\ge1}j^{-p}<\infty.
+\]
+In particular, only finitely many points exceed any positive threshold.
+For fixed $d$, since $|tM_j-E_j/j|<t$, the first $d$ scaled multiplicities are eventually positive
+and pairwise distinct almost surely, and $Y_{n,d}\to Y^{(d)}$ in $\ell^p$.
+
+\lead{Tail control}
+Adjoining finitely many positive numbers to a list changes its decreasing
+rearrangement in $\ell^p$ by at most the $\ell^p$ norm of the added list.
+Indeed, match common entries to themselves and new entries to zeros.
+Matching in sorted order minimizes total cost for $|x-y|^p$, by uncrossing
+pairs using convexity. Deleting repeated additions only lowers the bound.
+Consequently, for $d\le J$,
+\[
+ \E\norm{Y_{n,J}-Y_{n,d}}_p^p
+ \le \sum_{j>d}\E(E_j/j)^p
+ =\Gamma(p+1)\sum_{j>d}j^{-p}. \tag{6}
+\]
+The same estimate for $Y-Y^{(d)}$ follows by passage to the limit.
+It follows by truncation that $Y_{n,J}\to Y$ in probability in this coupling.
+This supplies tightness near the accumulation point at zero.
+The restriction $p>1$ is natural, since $\sum_j(E_j-1)/j$ converges almost
+surely by the square-summable variances, while $\sum_j1/j$ diverges.
+
+\lead{Point measures and order statistics}
+On nonnegative decreasing $\ell^p$ sequences the map to the point measure
+of positive coordinates is continuous for vague convergence on $(0,\infty)$.
+Indeed a compactly supported continuous test vanishes near zero, and
+uniform coordinate convergence reduces its sum locally to finitely many
+coordinates. Hence the limiting measure is
+\[
+ \Xi=\sum_{j\ge1}\delta_{E_j/j}.
+\]
+By independence, for each $x>0$ the generating function of the number of atoms above $x$ is
+\[
+ \E s^{\Xi((x,\infty))}=\prod_{j\ge1}(1+(s-1)e^{-jx}),\qquad 0\le s\le1. \tag{7}
+\]
+Thus the distribution function of the $r$th largest value is the sum of
+the coefficients of $s^0,\ldots,s^{r-1}$ in (7). At $r=1$ this gives the
+known product $\prod_{j\ge1}(1-e^{-jx})$ [3]. The joint law of the ranks is
+specified by the common independent exponentials.
+
+For example, writing $q_j=e^{-jx}$, the distribution function of the
+second largest value at $x$ is
+\[
+ \left(\prod_{j\ge1}(1-q_j)\right)
+ \left(1+\sum_{j\ge1}\frac{q_j}{1-q_j}\right).
+\]
+Both expressions converge for every $x>0$.
+
+Section 1 applies directly to bounded test functions of the ranked list,
+since the lists coincide on the localization event. In Section 6 we make
+this transfer jointly with the two Gaussian fields.
+
+\newpage
+\sect{5 \quad The Gaussian field of occupied values}
+Here is a martingale proof of the finite-test limit from [1].
+Work with the first $J$ rows under $\Q$. Let $I_m$ indicate that value $m$
+appears in these rows and put $T_f=\sqrt\eps\,[\sum_m f(\eps m)I_m]$.
+For all tests in a given finite list fix a common support interval
+$[a,b]\subset(0,\infty)$. The limiting covariance is
+\begin{align}
+ \mathcal K(f,g)={}&\int_0^\infty f(x)g(x)
+       (e^{-1/x^2}-e^{-2/x^2})\,dx \notag\\
+ &-2\int_0^\infty\!\int_0^\infty
+ \frac{f(x)g(y)e^{-1/x^2-1/y^2}}{(x+y)^3}\,dx\,dy. \tag{8}
+\end{align}
+
+\lead{Covariance}
+Uniformly for $x=\eps m,y=\eps l$ in $[a,b]$,
+\[
+ \sum_{j\le J}p_{jm}=x^{-2}+o(1),\qquad
+ \max_j p_{jm}=O(\eps),\qquad
+ \sum_{j\le J}p_{jm}p_{jl}=\eps\left(\frac{2}{(x+y)^3}+o(1)\right).
+\]
+Indeed $p_{jm}/\eps=(1-e^{-\eps u})e^{-ux}/\eps$ at $u=\eps j$,
+converging on bounded intervals to $u e^{-ux}$ and bounded by $u e^{-au}$.
+The resulting Riemann sums have uniformly small tails since $\eps J\to\infty$.
+The absence probability $q_m=\prod_{j\le J}(1-p_{jm})$ tends uniformly to
+$e^{-1/x^2}$ in the sense of an $o(1)$ error. For $m\ne l$ the ratio of joint
+absence to $q_m q_l$ equals
+\[
+ \prod_{j\le J}\left(1-\frac{p_{jm}p_{jl}}{(1-p_{jm})(1-p_{jl})}\right)
+ =1-\sum_{j\le J}p_{jm}p_{jl}+O(\eps^2).
+\]
+Absence and presence indicators have the same covariances. Summing the diagonal
+and off-diagonal terms separately yields (8) by Riemann summation.
+
+\lead{Predictable variance}
+Reveal $E_j$ in order, using the same filtration for every $n$. This reveals $M_j$ and leaves the future rows independent. With $f_m=f(\eps m)$ the martingale differences for $T_f$ are
+\[
+ \Delta_j=\sqrt\eps\sum_{m\ge1}a_{jm}(\ind_{\{M_j=m\}}-p_{jm}),
+ \qquad a_{jm}=f_m\ind_{\{m\text{ absent before }j\}}\prod_{j<i\le J}(1-p_{im}).
+\]
+Indeed a hit changes final presence only when the other rows miss.
+Thus $|\Delta_j|\le2\sqrt\eps\norm f_\infty$, and the sum of conditional
+variances is
+\[
+ V_J=\eps\sum_{j\le J}\left(\sum_m p_{jm}a_{jm}^2-
+                  \left(\sum_m p_{jm}a_{jm}\right)^2\right).
+\]
+Changing one row affects at most two bins in all later coefficients.
+The change in $V_J$ is $O_f(\eps)$, since each affected bin in the support
+has $\sum_j p_{jm}=O_a(1)$ and $|a_{jm}|\le\norm f_\infty$.
+Efron--Stein gives $\Var V_J=O_f(J\eps^2)=o(1)$. Its expectation tends
+to $\mathcal K(f,f)$. The martingale central limit theorem [4] applies with
+automatic Lindeberg condition from the jump bound. A zero limiting variance
+gives convergence to zero directly. Linear combinations give the joint claim.
+
+\newpage
+\sect{6 \quad Separation of the three limits}
+The key is to approximate the three components by functions of disjoint sets
+of rows. For fixed $d$ let $B_0=\lfloor K/H\rfloor$, eventually greater than $d$.
+Use rows $1,\ldots,d$ for the extreme values, $d<j\le B_0$ for the analytic
+process, and $B_0<j\le J$ for the compact occupancy tests.
+
+\lead{Critical process}
+In $P_n$ discard the rows outside the middle group.
+By independence and (3), the expected squared supremum of the discarded
+part on each fixed disk is bounded by
+\[
+ \frac{C_R}H\left(\sum_{j\le d}\frac1j+\sum_{B_0<j\le K}\frac1j\right)
+ = O_R\left(\frac{1+\log d+\log H}{H}\right)=o(1).
+\]
+Together with (4) this preserves the entire-function limit.
+
+\lead{Occupancy}
+Form a late-row version of $T_f$, with its own centering. Before centering
+and scaling, the difference counts the weighted bins hit by the early
+rows $j\le B_0$ and missed by every late row. Deleting one early row
+changes this sum by at most $\norm f_\infty$. Deleting a late row can
+affect only its own bin, and only if an early row hits that bin.
+By independence and the deletion variance bound, the variance of the
+scaled difference is at most
+\[
+ \eps\norm f_\infty^2\left(B_0+
+ \sum_{m:\,\eps m\in[a,b]}
+ \left(\sum_{j\le B_0}p_{jm}\right)\left(\sum_{B_0<j\le J}p_{jm}\right)\right)
+ =O_f(\eps B_0)=o(1).
+\]
+The later intensity is uniformly bounded, and the earlier intensities sum
+to at most $B_0$. Centering is important here.
+
+\lead{Joint conclusion}
+Under $\Q$ the three approximations are independent for each $n$. First
+let $n\to\infty$ with $d$ fixed, then let $d\to\infty$ using (6). Equivalently,
+for bounded Lipschitz tests the truncation error for the ranks is bounded
+by a constant times $(\sum_{j>d}j^{-p})^{1/p}$, uniformly for $J\ge d$.
+This proves joint convergence of $(F_n,Y_{n,J},(T_f)_f)$ to the stated product
+law for any fixed finite test list. All three statistics before approximation
+depend only on the first $J$ rows. The likelihood estimate therefore transfers
+their joint law. The second moments of $T_f$ are bounded by Section 5, so its
+centering transfers by the same Cauchy--Schwarz argument as for $F_n$.
+Localization proves Theorem 2. \hfill$\square$
+
+\small
+\lead{References and provenance}
+[1] \href{\sourceurl}{ProveIt, \emph{Distinct multiplicity values in integer partitions}},
+Part III (7 October 2026), snapshot \texttt{4163d271d0}. See the
+\href{\sourceurl\#L2446-L2490}{logarithmic window} and
+\href{\sourceurl\#L4476-L4537}{research questions}. This repository report is the problem
+source. Its notation $t_n$ for the exact saddle differs from our explicit $t=\tau_n$.
+
+[2] B. Fristedt, \href{https://doi.org/10.1090/S0002-9947-1993-1094553-1}
+{\emph{The structure of random partitions of large integers}}, Trans. Amer. Math. Soc. 337 (1993), 703--735.
+
+[3] L. Mutafchiev, \href{https://doi.org/10.1007/s11139-005-1870-9}{{\emph{On the maximal multiplicity of parts in a random integer partition}}}, Ramanujan J. 9 (2005), 305--316.
+See also S. Wagner, \href{https://doi.org/10.1007/s11139-008-9149-6}
+{\emph{On the distribution of the longest run in number partitions}}, Ramanujan J. 20 (2009), 189--206.
+
+[4] P. Hall and C. C. Heyde, \emph{Martingale Limit Theory and Its Application},
+Academic Press, 1980, Chapter~3.
+\end{document}
